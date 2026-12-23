@@ -37,6 +37,7 @@ interface QueryInterface extends
      *       {@see QueryInterface::getAsArray()} method.
      *
      * @param non-empty-string $name
+     *
      * @throws InvalidArgumentExceptionInterface if an invalid query parameter name is provided
      */
     public function get(string $name, ?string $default = null): ?string;
@@ -69,15 +70,15 @@ interface QueryInterface extends
      * Returns all request parameters as an untyped array.
      *
      * @param non-empty-string $name
-     * @param array<array-key, string|null|array<array-key, mixed>> $default
+     * @param array<array-key, string|array<array-key, mixed>|null> $default
      *
-     * @return array<array-key, string|null|array<array-key, mixed>>
+     * @return array<array-key, string|array<array-key, mixed>|null>
      * @throws InvalidArgumentExceptionInterface if an invalid query parameter name is provided
      */
     public function getAsArray(string $name, array $default = []): array;
 
     /**
-     * @return array<non-empty-string, string|null|array<array-key, mixed>>
+     * @return array<non-empty-string, string|array<array-key, mixed>|null>
      */
     public function toArray(): array;
 

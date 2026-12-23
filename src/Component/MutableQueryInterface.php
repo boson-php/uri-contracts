@@ -41,7 +41,7 @@ interface MutableQueryInterface extends QueryInterface
      * Note: The "possible result" in examples depends on the rendering
      *       implementation (i.e. RFC 3986, RFC 1738, WhatWG, etc.).
      *
-     * @param iterable<non-empty-string, scalar|null|iterable<array-key, mixed>> $parameters
+     * @param iterable<non-empty-string, scalar|iterable<array-key, mixed>|null> $parameters
      *
      * @throws InvalidArgumentExceptionInterface if an invalid path segment is provided
      */
@@ -70,11 +70,11 @@ interface MutableQueryInterface extends QueryInterface
      *        implementation (i.e. RFC 3986, RFC 1738, WhatWG, etc.).
      *
      * @param non-empty-string $name
-     * @param scalar|null|iterable<array-key, scalar|null|iterable<array-key, mixed>> $value
+     * @param scalar|iterable<array-key, scalar|iterable<array-key, mixed>|null>|null $value
      *
      * @throws InvalidArgumentExceptionInterface if an invalid path segment or index is provided
      */
-    public function put(string $name, string|int|float|bool|null|iterable $value = null): void;
+    public function put(string $name, string|int|float|bool|iterable|null $value = null): void;
 
     /**
      * Removes a query parameter by name.

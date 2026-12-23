@@ -10,17 +10,17 @@ use Boson\Contracts\Uri\Component\QueryInterface;
 use Boson\Contracts\Uri\Component\SchemeInterface;
 use Boson\Contracts\Uri\Component\UserInfoInterface;
 use Boson\Contracts\Uri\UriInterface;
-use Testo\Assert\ExpectNoAssertions;
-use Testo\Test;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Note: Changing the behavior of these tests is allowed ONLY when updating
  *       a MAJOR version of the package.
  */
-#[Test]
-final class CompatibilityTest
+#[Group('boson-php/uri-contracts')]
+final class CompatibilityTest extends TestCase
 {
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testUriInterfaceCompatibility(): void
     {
         new class implements UriInterface {
@@ -53,7 +53,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testSchemeInterfaceCompatibility(): void
     {
         new class implements SchemeInterface {
@@ -70,7 +70,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testAuthorityInterfaceCompatibility(): void
     {
         new class implements AuthorityInterface {
@@ -95,7 +95,7 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testPathInterfaceCompatibility(): void
     {
         new class implements PathInterface, \IteratorAggregate {
@@ -111,17 +111,17 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testQueryInterfaceCompatibility(): void
     {
         new class implements QueryInterface, \IteratorAggregate {
-            public function has(string $name): bool {}
+            public function has(string $key): bool {}
 
-            public function get(string $name, ?string $default = null): ?string {}
+            public function get(string $key, ?string $default = null): ?string {}
 
-            public function getAsInt(string $name, ?int $default = null): ?int {}
+            public function getAsInt(string $key, ?int $default = null): ?int {}
 
-            public function getAsArray(string $name, array $default = []): array {}
+            public function getAsArray(string $key, array $default = []): array {}
 
             public function toArray(): array {}
 
@@ -137,11 +137,11 @@ final class CompatibilityTest
         };
     }
 
-    #[ExpectNoAssertions]
+    #[DoesNotPerformAssertions]
     public function testUserInfoInterfaceCompatibility(): void
     {
         new class implements UserInfoInterface {
-            public string $username {
+            public string $user {
                 get {
                 }
             }

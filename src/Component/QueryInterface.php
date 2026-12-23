@@ -4,86 +4,61 @@ declare(strict_types=1);
 
 namespace Boson\Contracts\Uri\Component;
 
-use Boson\Contracts\Uri\Exception\InvalidArgumentExceptionInterface;
-
 /**
- * @template-extends \Traversable<non-empty-string, string|null|array<array-key, mixed>>
- * @template-extends \ArrayAccess<non-empty-string, string|null|array<array-key, mixed>>
+ * @template-extends \Traversable<non-empty-string, string>
  */
 interface QueryInterface extends
     UriComponentInterface,
     \Traversable,
-    \ArrayAccess,
     \Countable
 {
     /**
      * Returns {@see true} in case of passed key is defined in query
      * parameter or {@see false} instead.
      *
-     * @param non-empty-string $name
-     *
-     * @throws InvalidArgumentExceptionInterface if an invalid query parameter name is provided
+     * @param non-empty-string $key
      */
-    public function has(string $name): bool;
+    public function has(string $key): bool;
 
     /**
-     * Returns raw query value in case of value is defined and contains
-     * {@see string} or {@see null}, otherwise returns `$default` value (in
-     * case of value is NOT defined or contains an {@see array}).
+     * Returns raw query parameter if defined or default value if query
+     * parameter has not been passed.
      *
-     * This behavior ensures fail-free serialization into a {@see string}.
+     * If the URL contains an array of string query parameters, the method
+     * returns the first element.
      *
-     * Note: To obtain an {@see array} value, please use ONLY the
-     *       {@see QueryInterface::getAsArray()} method.
+     * If the URL contains one query parameter, it is returned as a string
+     * (URL can only contain strings).
      *
-     * @param non-empty-string $name
+     * If there is no such URL/URI query parameter, the `$default` argument
+     * or {@see null} will be returned.
      *
-     * @throws InvalidArgumentExceptionInterface if an invalid query parameter name is provided
+     * @param non-empty-string $key
      */
-    public function get(string $name, ?string $default = null): ?string;
-
-    /**
-     * Behavior is similar to the {@see get()} method.
-     *
-     * Returns an {@see int} if the URL/URI query parameter value is whole
-     * {@see numeric}. Otherwise, returns the `$default` argument or {@see null}.
-     *
-     * @param non-empty-string $name
-     *
-     * @throws InvalidArgumentExceptionInterface if an invalid query parameter name is provided
-     */
-    public function getAsInt(string $name, ?int $default = null): ?int;
+    public function get(string $key, ?string $default = null): ?string;
 
     /**
      * Behavior is similar to the {@see get()} method.
      *
-     * Returns a {@see bool} if the URL/URI query parameter value is whole
-     * {@see scalar}. Otherwise, returns the `$default` argument or {@see null}.
+     * Returns an {@see int} if the URL/URI query parameter value is whole numeric.
+     * Otherwise, returns the `$default` argument or {@see null}.
      *
-     * @param non-empty-string $name
-     *
-     * @throws InvalidArgumentExceptionInterface if an invalid query parameter name is provided
+     * @param non-empty-string $key
      */
-    public function getAsBool(string $name, ?bool $default = null): ?bool;
+    public function getAsInt(string $key, ?int $default = null): ?int;
 
     /**
-     * Returns all request parameters as an untyped array.
+     * Returns all request parameters as an array.
      *
-     * @param non-empty-string $name
-     * @param array<array-key, string|array<array-key, mixed>|null> $default
+     * @param non-empty-string $key
+     * @param array<array-key, string> $default
      *
-     * @return array<array-key, string|array<array-key, mixed>|null>
-     * @throws InvalidArgumentExceptionInterface if an invalid query parameter name is provided
+     * @return array<array-key, string>
      */
-    public function getAsArray(string $name, array $default = []): array;
+    public function getAsArray(string $key, array $default = []): array;
 
     /**
-     * @return array<non-empty-string, string|array<array-key, mixed>|null>
+     * @return array<non-empty-string, string|array<array-key, string>>
      */
     public function toArray(): array;
-
-    /**
-     * @return int<0, max>
-     */
-    public function count(): int;
 }
